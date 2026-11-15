@@ -1,6 +1,6 @@
 $schema: https://api.gitbook.com/gitbook-docs.yaml
 site:
-  title: MigrateLift Documentation
+  title: MigrateLift
   structure:
     - type: space
       key: space-migratelift-documentation
