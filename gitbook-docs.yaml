@@ -1,0 +1,11 @@
+$schema: https://api.gitbook.com/gitbook-docs.yaml
+site:
+  title: MigrateLift Documentation
+  structure:
+    - type: space
+      key: space-migratelift-documentation
+      title: MigrateLift Documentation
+      path: documentation
+      default: true
+      content:
+        directory: ./
