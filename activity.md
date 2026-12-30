@@ -1,28 +1,28 @@
 ---
-description: See exactly what MigrateLift did, and when.
+description: See what MigrateLift did, and when.
 ---
 
 # Activity and background jobs
 
 {% hint style="info" %}
-**Prefer video?** [Watch the 1-minute tutorial on YouTube](https://youtu.be/_j4BCOmvWJE)
+**Prefer video?** [Watch the video tutorial on YouTube](https://youtu.be/aQ9EHazJvjo)
 {% endhint %}
 
 ![Activity page](.gitbook/assets/activity.png)
 
 *The Activity tab.*
 
-## Audit trail
+## What happened
 
-The Operational Audit Stream lists every backup, restore and schedule event. Use the search box to filter by event, action or job ID, and **Refresh logs** to update the list.
+This list shows backups, checks, restores and other events. Search it, or show only **Info**, **Success**, **Warning** or **Error** entries. **Copy for support** copies the log for a support request, and **Clear log** empties it. Passwords, keys and private paths are never written to it.
 
 ## Background jobs
 
-Long tasks run as background jobs whose progress is saved in `wp-content/migrate-lift-files/jobs/`. You can inspect and control them from the Background Jobs Registry, so a slow server or a closed browser tab does not lose your place.
+Long jobs run in small steps and save their place after each one. Use **Inspect** to see how far a job got.
 
-## Test the job engine safely
+## Test how long jobs run
 
-The **Launch Non-Destructive Test Job** button runs a harmless demo job so you can see batching, pausing and resuming without touching your site.
+**Start a test job** runs a safe practice job that doesn't touch your files, to show that this works on your server.
 
 ---
 

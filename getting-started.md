@@ -6,17 +6,17 @@ description: Install MigrateLift and take a first look around the dashboard.
 
 ## Watch the tutorial
 
-{% embed url="https://youtu.be/_j4BCOmvWJE" %}
+{% embed url="https://youtu.be/aQ9EHazJvjo" %}
 
 ## Install and activate
 
 1. Go to **Plugins → Add New** and search for *MigrateLift*, or upload the plugin folder to `/wp-content/plugins/`.
 2. Click **Activate**.
-3. Open **Tools → MigrateLift** in the WordPress menu.
+3. Click **MigrateLift** in the WordPress admin menu.
 
 ## Meet the dashboard
 
-The **Overview** tab shows your last backup, schedule status, stored backups and storage used, with quick actions for the most common jobs.
+The **Overview** tab tells you how safe your site is and has three main actions: **Back up now**, **Move this site** and **Restore a backup**. Below them you see your last backup, schedule, stored backups and storage used.
 
 ![MigrateLift Overview dashboard](.gitbook/assets/dashboard.png)
 
@@ -26,15 +26,14 @@ The tabs along the top take you everywhere else:
 
 | Tab | What it does |
 | --- | --- |
-| [Backups](backups.md) | Create backups and manage stored archives. |
-| [Schedule](schedule.md) | Automatic daily or weekly backups. |
-| [Import & Restore](import-restore.md) | Upload an archive and restore a site. |
-| [Migrate Site](migrate.md) | Transfer directly to another WordPress site. |
-| [Activity](activity.md) | Audit log and background jobs. |
-| [Settings](settings.md) | Compression, formats and exclusions. |
+| [Backups](backups.md) | Create and manage backups, [cloud storage](cloud-storage.md) and [automatic backups](schedule.md). |
+| [Restore](import-restore.md) | Choose or upload a backup and restore it. |
+| [Migrate](migrate.md) | Transfer directly to another WordPress site. |
+| [Activity](activity.md) | Event log and background jobs. |
+| [Settings](settings.md) | Compression and what to leave out. |
 
 {% hint style="success" %}
-**Tip:** new sites show "Your site needs a backup". Create your first backup right away so you always have a restore point.
+**Tip:** new sites show "Your site needs a backup". Create your first backup right away so you always have something to go back to.
 {% endhint %}
 
 ---

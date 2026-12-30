@@ -1,48 +1,50 @@
 ---
-description: Move a site to a new host or domain by pairing two WordPress installs and sending the archive directly.
+description: Move a site to a new host or domain by connecting two WordPress sites.
 ---
 
 # Migrate to a new site
 
 {% hint style="info" %}
-**Prefer video?** [Watch the 1-minute tutorial on YouTube](https://youtu.be/_j4BCOmvWJE)
+**Prefer video?** [Watch the video tutorial on YouTube](https://youtu.be/aQ9EHazJvjo)
 {% endhint %}
 
 ## Before you start
 
-- Install and activate MigrateLift on **both** sites.
+- Install and activate MigrateLift on **both** sites, ideally the newest version.
 - Both sites need a valid HTTPS address.
-- Keep the Migrate screen open while the transfer runs.
 
-![Migrate Site page](.gitbook/assets/migrate.png)
+![The Migrate tab](.gitbook/assets/migrate.png)
 
-*The Migrate Site page.*
+*The Migrate tab.*
 
-## Step 1: Pair the sites
+## Step 1: Connect the two sites
 
-1. On the **destination** site, open **Migrate Site → Receive Site** and click **Generate New Pairing Key**. The key starts with `MLPAIR:`, works once and expires after 15 minutes.
-2. On the **source** site, open **Send Site**, paste the key and click **Connect to Destination**.
+1. On the **new** site, open **Migrate**, choose **Receive a site** and make a key. It starts with `MLPAIR:` and works for 15 minutes.
+2. On the **old** site, open **Migrate**, keep **Send this site** selected, paste the key and click **Connect to the new site**.
 
-The connection is authenticated with HMAC-SHA256 request signing. No passwords or cloud accounts are stored.
+The sites talk directly to each other and no passwords are shared. Only the old site can send, and the new site can't change the old one.
 
-## Step 2: Check the destination
+## Step 2: Choose, check and transfer
 
-MigrateLift runs remote preflight checks, including free disk space and PHP version on the destination, and shows a preview of the changes.
+1. **Contents:** make a fresh backup (best choice) or use one you already have.
+2. **Checks:** review what the new site reports about itself, such as its free space.
+3. **Transfer:** the copy waits in a protected folder on the new site. Keep the page open on the old site until it finishes. The new site isn't changed yet.
 
-## Step 3: Transfer and restore
+## Step 3: Switch over
 
-1. MigrateLift creates a full backup snapshot of the source.
-2. The archive is sent over HTTPS and verified with a SHA-256 checksum.
-3. The destination site is **not changed until you confirm the restore**.
-4. After confirmation, the destination creates a safety checkpoint, replaces files and swaps database tables, and URLs are updated automatically.
+1. **Options:** choose how to replace files and the database. You can keep the new site's administrator account.
+2. **Confirm** the switch.
+3. **Finish:** the new site is switched over and checked. It shows a short maintenance page while this happens.
+
+You can undo the move for **7 days**, on the new site under **MigrateLift → Restore**.
 
 {% hint style="success" %}
-**After migrating:** check pages, links, media and key features on the new site.
+**After migrating:** check pages, links, media and key features. Point your domain to the new host when you are ready, then disconnect the two sites. An unused connection also ends by itself after 90 days.
 {% endhint %}
 
 ## Prefer a manual move?
 
-Create a backup, download the archive, then upload it on the destination under [Import & Restore](import-restore.md).
+[Create a backup](backups.md), download it, then upload it on the new site under [Restore](import-restore.md).
 
 ---
 

@@ -1,51 +1,75 @@
 ---
-description: Upload an archive, check it, and restore it with a safety checkpoint.
+description: Choose or upload a backup, check it, then restore it with a way back.
 ---
 
-# Import and restore
+# Restore a backup
 
 {% hint style="info" %}
-**Prefer video?** [Watch the 1-minute tutorial on YouTube](https://youtu.be/_j4BCOmvWJE)
+**Prefer video?** [Watch the video tutorial on YouTube](https://youtu.be/aQ9EHazJvjo)
 {% endhint %}
 
-## Import an archive
+## Choose a backup
 
-Open **Import & Restore**. You have three options:
+Open the **Restore** tab. Nothing on your site changes until you confirm.
 
-- **Upload from browser:** choose a `.tgz`, `.tar.gz` or `.zip` made by MigrateLift, or drop it on the uploader. Large files upload in 2 MB chunks with automatic retry and checksum verification.
-- **Already uploaded to server:** use an archive you placed on the server with cPanel or SFTP.
-- **Restore Wizard:** restore from your Backup Library.
+![The Restore tab](.gitbook/assets/import.png)
 
-![Import and restore page](.gitbook/assets/import.png)
+*The Restore tab.*
 
-*The Import & Restore page.*
+- **Choose a backup:** pick one from your list.
+- **Upload from this computer:** a `.tar`, `.tgz` or `.zip` file made by MigrateLift. It is sent in small parts, so your server's upload limit doesn't matter. If the connection drops, choose the same file and it goes on.
+- **Already on the server:** copy the file with SFTP or your host's file manager into the private folder shown on screen. Best for very big backups.
+- **From the cloud:** restore from a [cloud place](cloud-storage.md).
 
 {% hint style="success" %}
-**Good to know:** importing only validates the archive and adds it to your Backup Library. It does not replace your live site until you run the Restore Wizard.
+**Good to know:** uploading only adds the backup to your list. It doesn't change your site.
 {% endhint %}
 
-## The Restore Wizard
+## The restore steps
 
-1. **Select backup:** pick an archive from the library.
-2. **Integrity & manifest verification:** confirms the archive passed its checks and shows the source URL, database prefix and WordPress version.
-3. **Destination preflight:** flags blockers that must be fixed, and non-blocking warnings.
-4. **Replacement strategy:** choose how files and the database are replaced.
+1. **Choose** a backup.
+2. **Verify:** MigrateLift checks that the backup is complete and shows the site it came from.
+3. **Checks:** your server is checked before anything changes.
+4. **Options:** choose what to replace.
+5. **Confirm:** type your site's address, for example `example.com`, so the wrong site isn't restored.
+6. **Restore.**
+7. **Report:** see what happened.
 
-### File replacement options
+![Restore checks](.gitbook/assets/restore-checks.png)
 
-- **Overwrite matching files, keep destination-only files** (recommended).
-- **Add missing only**, preserving every existing file.
-- **Synchronize managed WordPress content**, which removes destination-only files in themes, plugins and uploads. You must explicitly confirm this one.
+*Step 3: checks.*
 
-### Database replacement options
+## Choose what to replace
 
-- **Replace mapped WordPress tables** (recommended): tables are staged first, then swapped in one atomic step.
-- **Keep destination database**: restore files only.
+![Restore options](.gitbook/assets/restore-options.png)
 
-Before anything changes, MigrateLift creates a verified recovery checkpoint of the destination. It then stages files, applies URL search and replace, enters maintenance mode and swaps tables.
+*Step 4: the best choices are already selected.*
+
+**Files** (themes, plugins and uploads):
+
+- **Replace matching files, keep your extra ones** (best choice).
+- **Only add missing files.**
+- **Make it exactly like the backup**, which deletes extra themes, plugins and uploads.
+
+**Database** (posts, pages, users and settings):
+
+- **Replace the database** (best choice).
+- **Keep the current database and restore only files.**
+
+Turn on **Keep your administrator account** so you don't get locked out. **What will change** shows how many files and tables are affected.
+
+![Restore confirmation](.gitbook/assets/restore-confirm.png)
+
+*Step 5: confirm.*
+
+The new files and tables are prepared beside your live site, then switched over. Visitors see a short maintenance page. Web addresses are updated for you if the backup came from another address.
+
+## Undo a restore
+
+If your home page breaks after a restore, the old site comes back by itself. You can also undo a restore by hand on the **Restore** tab for **7 days**.
 
 {% hint style="warning" %}
-**Important:** a restore overwrites destination data. Keep a separate verified backup first, and avoid restoring while a shop or booking site is taking new orders.
+**Important:** anything added after the restore, such as new orders or posts, is lost if you undo. For those 7 days the old files and tables also need space on your server.
 {% endhint %}
 
 ---

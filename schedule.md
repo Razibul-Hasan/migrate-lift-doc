@@ -2,36 +2,41 @@
 description: Let MigrateLift back up your site automatically.
 ---
 
-# Scheduled backups
+# Automatic backups
 
 {% hint style="info" %}
-**Prefer video?** [Watch the 1-minute tutorial on YouTube](https://youtu.be/_j4BCOmvWJE)
+**Prefer video?** [Watch the video tutorial on YouTube](https://youtu.be/aQ9EHazJvjo)
 {% endhint %}
 
-![Backup schedule page](.gitbook/assets/schedule.png)
+Automatic backups are on the **Backups** tab, below your list of backups.
 
-*The Schedule tab.*
+![Automatic backups settings](.gitbook/assets/schedule.png)
 
-## Set up automatic backups
+*The Automatic backups section.*
 
-1. Open the **Schedule** tab and switch on **Enable Automated Backups**.
-2. Choose a **Backup Frequency**: Every Day, Once a Week, or Manual Only.
-3. For weekly backups, pick the **Day of the Week**.
-4. Set the **Execution Time** in your site timezone. Off-peak hours are best.
-5. Set the **Retention Limit** from 1 to 60 snapshots. Older backups are removed automatically.
-6. Click **Save Changes**.
+## Set them up
 
-Use **Run Schedule Now** to test the process immediately.
+1. Turn on **Turn on automatic backups**.
+2. Choose **How often**: Every day, Once a week or Only when I ask.
+3. For weekly backups, pick the **Day of the week**.
+4. Set the **Time** in your site's time zone. Choose a quiet time.
+5. Set **How many backups to keep**, from 1 to 60. After a new backup succeeds, older ones above this number are deleted.
+6. Under **Save copies in**, choose this server or a [cloud place](cloud-storage.md).
+7. Click **Save changes**.
 
-## Alerts and storage
+Use **Run schedule now** to test it right away.
 
-- **Alert on repeated failures:** emails the administrator if an automated backup still fails after retries (at most once every 24 hours).
-- **Alert on low disk space:** emails a warning when free space drops below 50 MB.
-- The Server Storage Capacity panel shows free space and the estimated space your retained backups use.
+## Space and alerts
 
-{% hint style="info" %}
-**Note:** schedules run on WP-Cron, so timing depends on site traffic and your hosting environment.
-{% endhint %}
+- **Email me if backups keep failing:** at most one email in 24 hours.
+- **Email me when disk space is low:** when less than 50 MB is free.
+- **Send emails to:** the address that receives these alerts.
+
+You can also see the free space on your server and about how much your kept backups will need.
+
+## Run at the exact time
+
+WordPress starts timed jobs when someone visits your site, so a night backup may wait for the first visitor. To run it on time, copy the command under **Run at the exact time** into your server's cron jobs.
 
 ---
 

@@ -6,9 +6,10 @@
 ## Use MigrateLift
 
 * [Backups](backups.md)
-* [Import & Restore](import-restore.md)
-* [Migrate Site](migrate.md)
-* [Schedule](schedule.md)
+* [Cloud storage](cloud-storage.md)
+* [Automatic backups](schedule.md)
+* [Restore](import-restore.md)
+* [Migrate](migrate.md)
 
 ## Configure and monitor
 
@@ -20,4 +21,4 @@
 * [FAQ](faq.md)
 * [Hire bestwebexpert](https://bestwebexpert.com/)
 * [MigrateLift product page](https://bestwebexpert.com/migrate-lift/)
-* [Video tutorial](https://youtu.be/_j4BCOmvWJE)
+* [Video tutorial](https://youtu.be/aQ9EHazJvjo)

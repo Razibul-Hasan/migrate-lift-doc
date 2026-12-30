@@ -5,7 +5,7 @@ description: Quick answers to common questions.
 # FAQ and troubleshooting
 
 {% hint style="info" %}
-**Prefer video?** [Watch the 1-minute tutorial on YouTube](https://youtu.be/_j4BCOmvWJE)
+**Prefer video?** [Watch the video tutorial on YouTube](https://youtu.be/aQ9EHazJvjo)
 {% endhint %}
 
 ## Frequently asked questions
@@ -14,7 +14,7 @@ description: Quick answers to common questions.
 
 <summary>Can I move my site to a new host or domain?</summary>
 
-Yes. Use an exported archive or direct site-to-site migration. URLs and file paths are replaced automatically, including inside serialized data.
+Yes. Use a backup file or a direct site-to-site move. Web addresses are replaced, including inside serialized data.
 
 </details>
 
@@ -22,23 +22,47 @@ Yes. Use an exported archive or direct site-to-site migration. URLs and file pat
 
 <summary>What is inside a backup?</summary>
 
-The WordPress database and the wp-content folder. Caches, logs, other plugins' backups and existing backup folders are excluded.
+The WordPress database and the wp-content folder. Caches, logs, other backups, `.git` and `node_modules` folders are left out.
 
 </details>
 
 <details>
 
-<summary>Which formats are supported?</summary>
+<summary>Where can I keep my backups?</summary>
 
-`.tgz` (tar.gz) and `.zip`.
+On your server, in Google Drive, OneDrive (personal accounts), Dropbox or an S3-compatible storage bucket.
 
 </details>
 
 <details>
 
-<summary>Can I upload very large archives?</summary>
+<summary>Are my backups encrypted?</summary>
 
-Yes, MigrateLift uploads in chunks and can resume. Your host's own limits and resources still apply.
+No. Keep them somewhere only you can open.
+
+</details>
+
+<details>
+
+<summary>Do I have to keep the page open?</summary>
+
+Not for a backup or a restore. During a direct move, keep the page open on the old site while the copy is transferred.
+
+</details>
+
+<details>
+
+<summary>Can I undo a restore?</summary>
+
+Yes, for 7 days, on the Restore tab. Anything added since the restore is lost.
+
+</details>
+
+<details>
+
+<summary>Can I upload very large backups?</summary>
+
+Yes. Uploads are sent in small parts and can resume. You can also copy the file to the server with SFTP.
 
 </details>
 
@@ -54,23 +78,23 @@ No. WordPress multisite networks are not supported.
 
 <summary>What happens if I delete the plugin?</summary>
 
-Deactivating keeps your backups and settings. Deleting the plugin removes its data, including stored archives, so download any backups you need first.
+Deactivating keeps your backups and settings. Deleting removes the plugin's data, including backups on this server. Backups in the cloud stay.
 
 </details>
 
 <details>
 
-<summary>My scheduled backup did not run on time.</summary>
+<summary>My automatic backup did not run on time.</summary>
 
-Schedules use WP-Cron, which runs when your site gets visits. On quiet sites, set up a real server cron job to trigger WP-Cron, and check the Activity tab for errors.
+WordPress starts timed jobs when your site gets visits. Add the command under **Run at the exact time** to your server's cron jobs, and check the Activity tab for errors.
 
 </details>
 
 <details>
 
-<summary>The migration cannot connect to the destination.</summary>
+<summary>The two sites cannot connect.</summary>
 
-Check that both sites use HTTPS, that MigrateLift is active on both, and that the pairing key is fresh. Keys work once and expire after 15 minutes.
+Check that both sites use HTTPS, that MigrateLift is active on both, and that the key is fresh. Keys expire after 15 minutes.
 
 </details>
 
@@ -78,17 +102,18 @@ Check that both sites use HTTPS, that MigrateLift is active on both, and that th
 
 <summary>Restore says it is blocked.</summary>
 
-The preflight step lists what to fix, such as low disk space or an unsupported PHP version. Fix the blockers, then run the wizard again.
+The Checks step lists what to fix, such as low disk space. Fix it and try again.
 
 </details>
 
 <details>
 
-<summary>I get a "free disk space is low" warning.</summary>
+<summary>I am running out of disk space.</summary>
 
-Lower the retention limit on the Schedule tab, or delete old archives from the Backups tab.
+Keep fewer automatic backups, delete old ones on the Backups tab, or keep copies in the cloud.
 
 </details>
+
 
 ---
 

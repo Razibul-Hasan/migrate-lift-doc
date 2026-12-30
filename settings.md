@@ -1,43 +1,46 @@
 ---
-description: Control archive format, compression level and what gets left out.
+description: Choose how backups are packed and what is left out.
 ---
 
-# Settings and compression
+# Settings
 
 {% hint style="info" %}
-**Prefer video?** [Watch the 1-minute tutorial on YouTube](https://youtu.be/_j4BCOmvWJE)
+**Prefer video?** [Watch the video tutorial on YouTube](https://youtu.be/aQ9EHazJvjo)
 {% endhint %}
 
 ![Settings page](.gitbook/assets/settings.png)
 
-*The Settings tab.*
+*The Settings tab. Click **Save settings** after a change.*
 
-## Compression mode
+## Compression
 
-- **Balanced (default):** a good mix of archive size and server load.
-- **Fastest:** lowest CPU use, ideal for shared hosting.
-- **Smallest practical:** smallest archives, with higher CPU use.
+**How to pack:**
 
-## Archive format
+- **Balanced** (best choice): a good mix of size and speed.
+- **Fastest:** quick and light, good for shared hosting.
+- **Smallest:** smaller files, more work for the server.
 
-- **TAR.GZ (.tgz):** the recommended streaming format.
-- **ZIP (.zip):** the most portable format.
+**File type:**
 
-## Safe exclusions
+- **.tgz** (best choice): works well for big sites.
+- **.zip:** opens on any computer.
 
-Turn these on to keep archives small:
+Cloud backups are always saved as `.zip` pieces.
 
-- Cache directories (wp-content/cache, LiteSpeed, Wordfence logs and similar)
-- Debug and error logs
-- Archives from other backup plugins (UpdraftPlus, All-in-One WP Migration, WPvivid)
+**Don't pack photos and videos again** (best choice) saves time, because they are already small.
 
-### Custom exclusion rules
+## What to leave out
 
-Add one path or wildcard per line, relative to wp-content. For example `uploads/large-temp-folder` or `*.bak`.
+- **Cache folders**
+- **Log files**
+- **Backups from other plugins** (UpdraftPlus, All-in-One WP Migration, WPvivid)
+- **Your own list:** one folder or pattern inside wp-content on each line, such as `uploads/large-temp-folder` or `*.bak`
 
-## Storage and environment
+## Other sections
 
-This section shows your site home URL, the chunked upload buffer size and server diagnostics so you can see what your host supports.
+- **Cloud storage:** [add a place](cloud-storage.md), or set up Google Drive with your own Google project.
+- **Clean up:** removes leftover files from backups and uploads that didn't finish. Your backups stay.
+- **Your server:** details that are useful when you ask for support.
 
 ---
 

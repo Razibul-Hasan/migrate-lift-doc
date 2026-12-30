@@ -1,59 +1,61 @@
 ---
-description: Save a full snapshot of your site in one click and keep it safely on your server.
+description: Save a full copy of your site and keep it on your server or in the cloud.
 ---
 
 # Create and manage backups
 
 {% hint style="info" %}
-**Prefer video?** [Watch the 1-minute tutorial on YouTube](https://youtu.be/_j4BCOmvWJE)
+**Prefer video?** [Watch the video tutorial on YouTube](https://youtu.be/aQ9EHazJvjo)
 {% endhint %}
 
 ## Create a backup
 
-1. Open **Tools → MigrateLift → Backups**.
-2. Click **Create Backup**. A progress panel opens and the backup starts automatically.
+1. Open **MigrateLift** in the WordPress menu, then **Backups**.
+2. Click **Create backup**.
+3. Choose where to save it: this server, or a [cloud place](cloud-storage.md) you have added.
+4. Click **Start backup**.
 
-![Backup progress panel with six steps](.gitbook/assets/progress.png)
+![Create a full site backup window](.gitbook/assets/create.png)
 
-*The progress panel runs six safe steps.*
+*Choose where the backup goes, then start.*
 
-MigrateLift works through these steps for you:
+![Backup progress with six steps](.gitbook/assets/progress.png)
 
-1. **Initialize & disk check**: confirms there is enough free space.
-2. **Scan files & exclusions**: finds what to include and skips caches and logs.
-3. **Database export**.
-4. **Stream archive files**: adds your wp-content files to the archive.
-5. **Integrity & checksum verification**.
-6. **Finalize & register**: adds the archive to your library.
+*A backup is packed and checked in small pieces.*
 
-You can **Run in Background**, **Pause** or **Cancel** at any time.
+MigrateLift works through these steps:
 
-## When it finishes
+1. **Get ready and check disk space.**
+2. **Scan files and leave out what isn't needed**, such as caches and other backups.
+3. **Export the database:** posts, settings, users and orders.
+4. **Pack and send the files** in small pieces, one at a time.
+5. **Check every piece.**
+6. **Finish and add to your list.**
 
-You see **Snapshot Stored & Verified** with the archive name, final size and space saved. Choose **Download Archive** to keep a copy, or **View Manifest Details** to see what is inside.
+You can **Run in background**, **Pause** or **Cancel**. You can also close the page: the backup goes on by itself on your server. On a site with few visitors it can go more slowly while the page is closed.
 
-![Backup complete](.gitbook/assets/complete.png)
+## Manage your backups
 
-*A verified backup, ready to download.*
+Every backup appears under **Your backups**. Search by file name or date, filter by status or type, and change the sort order. Each backup has **Restore**, **Verify**, **Details**, **Download** and **Delete** buttons.
 
-## Manage stored archives
+![The list of backups](.gitbook/assets/backups.png)
 
-Every backup appears in **Server Archives**. Search by file name or date and filter by status or type. Each row has **Verify**, **Details**, **Download** and delete buttons.
+*A verified backup, ready to restore.*
 
-![Server archives list](.gitbook/assets/backups.png)
+### Backup details
 
-*The Server Archives list.*
+Click **Details** to see the size, the check result, the site it came from, how many database tables and files are inside, and where it is kept. From here you can also **Verify now**, **Restore**, **Delete backup** or **Download as one file**. That one file can be uploaded on any site with MigrateLift.
 
-### Archive details
+![Backup details window](.gitbook/assets/manifest.png)
 
-Click **Details** to see the checksum status, the origin site's URLs, table prefix and WordPress, PHP and MySQL versions, plus counts of tables and files included.
-
-![Archive details drawer](.gitbook/assets/manifest.png)
-
-*Archive details and manifest.*
+*Backup details.*
 
 {% hint style="info" %}
-**What is included?** The database and the wp-content folder. Caches, logs, other backup plugins' archives and existing backup folders are excluded. WordPress core files are not part of the export.
+**What is included?** The database and the wp-content folder. Caches, logs, other backups, `.git` and `node_modules` folders are left out. WordPress core files are not part of the backup.
+{% endhint %}
+
+{% hint style="warning" %}
+**Backups are not encrypted.** They hold personal data such as names, email addresses and orders. Keep them somewhere only you can open.
 {% endhint %}
 
 ---
